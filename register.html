@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Portal – Register</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f5f4f0; --surface: #ffffff; --text: #111110;
+      --muted: #7a7a78; --accent: #2563eb; --accent-light: #eff4ff;
+      --accent-dark: #1d4ed8; --border: #e2e1dc;
+      --success: #16a34a; --error: #dc2626;
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+    }
+    body {
+      font-family: 'DM Sans', sans-serif; background: var(--bg);
+      color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      background: rgba(245,244,240,0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 22px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; border: none; transition: all 0.18s ease; text-decoration: none; }
+    .btn-ghost { background: transparent; color: var(--muted); }
+    .btn-ghost:hover { background: var(--border); color: var(--text); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(37,99,235,0.3); }
+    .btn-full { width: 100%; }
+    .btn-lg { padding: 14px 32px; font-size: 1rem; border-radius: 10px; }
+
+    /* MAIN */
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
+
+    /* CARD */
+    .reg-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; box-shadow: var(--shadow-lg);
+      width: 100%; max-width: 600px; padding: 52px 48px;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    /* PROGRESS BAR */
+    .progress-wrap { margin-bottom: 36px; }
+    .progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .progress-label span { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
+    .progress-label strong { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+    .progress-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; width: 0%; transition: width 0.4s ease; }
+
+    /* HEADER */
+    .reg-header { margin-bottom: 32px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); text-decoration: none; margin-bottom: 24px; display: block; transition: color 0.15s; }
+    .back-link:hover { color: var(--accent); }
+    .reg-header h2 { font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 8px; }
+    .reg-header p { color: var(--muted); font-size: 0.9rem; font-weight: 300; line-height: 1.6; }
+
+    /* FORM */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text); margin-bottom: 7px; letter-spacing: 0.01em; }
+    .form-group label .required { color: var(--accent); margin-left: 2px; }
+    .form-group input {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 8px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      background: var(--bg); color: var(--text);
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); background: var(--surface); }
+    .form-group input.error { border-color: var(--error); box-shadow: 0 0 0 3px rgba(220,38,38,0.08); }
+    .form-group input.valid { border-color: var(--success); }
+    .field-error { font-size: 0.75rem; color: var(--error); margin-top: 5px; display: none; }
+    .field-error.show { display: block; }
+    .input-hint { font-size: 0.75rem; color: var(--muted); margin-top: 5px; }
+
+    /* PASSWORD STRENGTH */
+    .strength-row { display: flex; gap: 4px; margin-top: 8px; }
+    .strength-seg { flex: 1; height: 4px; border-radius: 2px; background: var(--border); transition: background 0.3s; }
+    .strength-text { font-size: 0.72rem; color: var(--muted); margin-top: 6px; transition: color 0.3s; }
+
+    /* CHECKLIST */
+    .pw-rules { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .pw-rule { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); transition: color 0.2s; }
+    .pw-rule.met { color: var(--success); }
+    .pw-rule::before { content: '○'; font-size: 0.6rem; }
+    .pw-rule.met::before { content: '●'; }
+
+    /* SECTION DIVIDER */
+    .section-divider { display: flex; align-items: center; gap: 12px; margin: 24px 0 20px; color: var(--muted); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .section-divider::before, .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ALERTS */
+    .alert { padding: 12px 16px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 20px; display: none; align-items: center; gap: 8px; }
+    .alert.show { display: flex; }
+    .alert-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .alert-error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+
+    /* FOOTER */
+    .form-footer { margin-top: 16px; text-align: center; font-size: 0.85rem; color: var(--muted); }
+    .form-footer a { color: var(--accent); font-weight: 500; text-decoration: none; }
+    .form-footer a:hover { text-decoration: underline; }
+
+    .page-footer { border-top: 1px solid var(--border); padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.75rem; }
+    .footer-logo { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text); text-decoration: none; }
+    .footer-logo span { color: var(--accent); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .reg-card { padding: 32px 22px; }
+      .form-row { grid-template-columns: 1fr; }
+      .page-footer { padding: 16px 20px; flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-logo">Student<span>Portal</span></a>
+  <div>
+    <a href="login.html" class="btn btn-ghost">Already have an account?</a>
+  </div>
+</nav>
+
+<main>
+  <div class="reg-card">
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Registration progress</span>
+        <strong id="progress-pct">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="reg-header">
+      <a href="home.html" class="back-link">← Back to Home</a>
+      <h2>Create your account</h2>
+      <p>Join Student Portal — fill in your details below to get started.</p>
+    </div>
+
+    <div class="alert alert-success" id="reg-success">✓ Account created successfully! Redirecting to login...</div>
+    <div class="alert alert-error" id="reg-error">⚠ Please fix the highlighted errors before continuing.</div>
+
+    <form id="reg-form" novalidate onsubmit="handleRegister(event)">
+
+      <div class="section-divider">Personal Info</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name <span class="required">*</span></label>
+          <input type="text" id="name" placeholder="Name" autocomplete="name"/>
+          <div class="field-error" id="name-error">Full name must be at least 2 characters.</div>
+        </div>
+        <div class="form-group">
+          <label for="dob">Date of Birth <span class="required">*</span></label>
+          <input type="date" id="dob" />
+          <div class="field-error" id="dob-error">Please enter your date of birth.</div>
+        </div>
+      </div>
+
+      <div class="section-divider">Contact Details</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+          <div class="field-error" id="email-error">Please enter a valid email address.</div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number <span class="required">*</span></label>
+          <input type="tel" id="phone" placeholder="98XXXXXXXX" autocomplete="tel"/>
+          <div class="field-error" id="phone-error">Enter a valid 10-digit phone number.</div>
+        </div>
+      </div>
+
+      <div class="section-divider">Security</div>
+
+      <div class="form-group">
+        <label for="password">Password <span class="required">*</span></label>
+        <input type="password" id="password" placeholder="Create a strong password" autocomplete="new-password" oninput="checkPassword(this.value)"/>
+        <div class="strength-row" id="strength-segs">
+          <div class="strength-seg" id="seg1"></div>
+          <div class="strength-seg" id="seg2"></div>
+          <div class="strength-seg" id="seg3"></div>
+          <div class="strength-seg" id="seg4"></div>
+        </div>
+        <div class="strength-text" id="strength-text">Enter a password to check strength</div>
+        <div class="pw-rules">
+          <div class="pw-rule" id="rule-len">At least 8 characters</div>
+          <div class="pw-rule" id="rule-upper">Uppercase letter</div>
+          <div class="pw-rule" id="rule-num">Number</div>
+          <div class="pw-rule" id="rule-sym">Symbol</div>
+        </div>
+        <div class="field-error" id="password-error">Password must be at least 8 characters.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm">Confirm Password <span class="required">*</span></label>
+        <input type="password" id="confirm" placeholder="Re-enter your password" autocomplete="new-password"/>
+        <div class="field-error" id="confirm-error">Passwords do not match.</div>
+      </div>
+
+      <button type="submit" class="btn btn-accent btn-full btn-lg" style="margin-top:10px">
+        Create Account →
+      </button>
+    </form>
+
+    <div class="form-footer" style="margin-top:20px">
+      Already have an account? <a href="login.html">Sign in</a>
+    </div>
+  </div>
+</main>
+
+<footer class="page-footer">
+  <a href="home.html" class="footer-logo">Student<span>Portal</span></a>
+  <span>BCA Student Project · 2024</span>
+</footer>
+
+<script>
+  const FIELDS = ['name','email','phone','dob','password','confirm'];
+
+  // Live progress tracker
+  function updateProgress() {
+    const vals = [
+      document.getElementById('name').value.trim().length >= 2,
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim()),
+      /^[0-9]{10}$/.test(document.getElementById('phone').value.trim()),
+      document.getElementById('dob').value !== '',
+      document.getElementById('password').value.length >= 8,
+      document.getElementById('confirm').value !== '' && document.getElementById('confirm').value === document.getElementById('password').value,
+    ];
+    const pct = Math.round((vals.filter(Boolean).length / vals.length) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = pct + '%';
+  }
+
+  FIELDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateProgress);
+  });
+
+  // Password strength
+  function checkPassword(val) {
+    const rules = {
+      len:   val.length >= 8,
+      upper: /[A-Z]/.test(val),
+      num:   /[0-9]/.test(val),
+      sym:   /[^A-Za-z0-9]/.test(val),
+    };
+
+    document.getElementById('rule-len').classList.toggle('met', rules.len);
+    document.getElementById('rule-upper').classList.toggle('met', rules.upper);
+    document.getElementById('rule-num').classList.toggle('met', rules.num);
+    document.getElementById('rule-sym').classList.toggle('met', rules.sym);
+
+    const score = Object.values(rules).filter(Boolean).length;
+    const colors = ['var(--border)', '#ef4444', '#f97316', '#eab308', '#22c55e'];
+    const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('seg' + i).style.background = i <= score ? colors[score] : 'var(--border)';
+    }
+
+    const st = document.getElementById('strength-text');
+    st.textContent = val.length === 0 ? 'Enter a password to check strength' : labels[score] + ' password';
+    st.style.color = val.length === 0 ? 'var(--muted)' : colors[score];
+
+    updateProgress();
+  }
+
+  // Validation helpers
+  function setError(id, errId, hasError) {
+    const input = document.getElementById(id);
+    const err   = document.getElementById(errId);
+    input.classList.toggle('error', hasError);
+    input.classList.toggle('valid', !hasError);
+    err.classList.toggle('show', hasError);
+    return !hasError;
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    let valid = true;
+
+    const name     = document.getElementById('name').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const dob      = document.getElementById('dob').value;
+    const password = document.getElementById('password').value;
+    const confirm  = document.getElementById('confirm').value;
+
+    valid = setError('name',     'name-error',     name.length < 2)                             && valid;
+    valid = setError('email',    'email-error',    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))   && valid;
+    valid = setError('phone',    'phone-error',    !/^[0-9]{10}$/.test(phone))                  && valid;
+    valid = setError('dob',      'dob-error',      dob === '')                                  && valid;
+    valid = setError('password', 'password-error', password.length < 8)                         && valid;
+    valid = setError('confirm',  'confirm-error',  password !== confirm)                         && valid;
+
+    if (!valid) {
+      document.getElementById('reg-error').classList.add('show');
+      document.getElementById('reg-success').classList.remove('show');
+      return;
+    }
+
+    document.getElementById('reg-error').classList.remove('show');
+    document.getElementById('reg-success').classList.add('show');
+    document.getElementById('progress-fill').style.width = '100%';
+    document.getElementById('progress-pct').textContent = '100%';
+
+    setTimeout(() => {
+      window.location.href = 'login.html';
+    }, 2500);
+  }
+</script>
+</body>
+</html>

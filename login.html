@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Portal – Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f5f4f0; --surface: #ffffff; --text: #111110;
+      --muted: #7a7a78; --accent: #2563eb; --accent-light: #eff4ff;
+      --accent-dark: #1d4ed8; --border: #e2e1dc;
+      --success: #16a34a; --error: #dc2626;
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+    }
+    body {
+      font-family: 'DM Sans', sans-serif; background: var(--bg);
+      color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      background: rgba(245,244,240,0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 22px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; border: none; transition: all 0.18s ease; text-decoration: none; }
+    .btn-ghost { background: transparent; color: var(--muted); }
+    .btn-ghost:hover { background: var(--border); color: var(--text); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(37,99,235,0.3); }
+    .btn-full { width: 100%; }
+    .btn-lg { padding: 14px 32px; font-size: 1rem; border-radius: 10px; }
+
+    /* MAIN */
+    main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 48px 24px;
+    }
+
+    /* SPLIT LAYOUT */
+    .login-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr;
+      max-width: 900px; width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.4s ease both;
+    }
+
+    /* LEFT PANEL */
+    .login-left {
+      background: var(--text);
+      padding: 56px 44px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: #fff;
+    }
+    .login-left .brand { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; }
+    .login-left .brand span { color: var(--accent); }
+    .left-content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; }
+    .left-content h2 { font-family: 'Syne', sans-serif; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; margin-bottom: 16px; }
+    .left-content p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.7; font-weight: 300; }
+    .left-pills { display: flex; flex-direction: column; gap: 12px; }
+    .left-pill { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px 16px; font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+    .left-pill span:first-child { font-size: 1.2rem; }
+
+    /* RIGHT PANEL */
+    .login-right { padding: 56px 44px; }
+    .auth-top { margin-bottom: 32px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); text-decoration: none; margin-bottom: 28px; display: block; transition: color 0.15s; }
+    .back-link:hover { color: var(--accent); }
+    .auth-top h2 { font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 8px; }
+    .auth-top p { color: var(--muted); font-size: 0.9rem; font-weight: 300; }
+
+    /* FORM */
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text); margin-bottom: 7px; letter-spacing: 0.01em; }
+    .form-group input {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 8px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      background: var(--bg); color: var(--text);
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); background: var(--surface); }
+    .form-group input.error { border-color: var(--error); }
+    .form-group input.valid { border-color: var(--success); }
+    .field-error { font-size: 0.75rem; color: var(--error); margin-top: 5px; display: none; }
+    .field-error.show { display: block; }
+
+    .forgot { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+    .forgot a { font-size: 0.8rem; color: var(--accent); cursor: pointer; text-decoration: none; }
+    .forgot a:hover { text-decoration: underline; }
+
+    .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--muted); font-size: 0.75rem; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .form-footer { text-align: center; font-size: 0.85rem; color: var(--muted); }
+    .form-footer a { color: var(--accent); cursor: pointer; font-weight: 500; text-decoration: none; }
+    .form-footer a:hover { text-decoration: underline; }
+
+    .alert { padding: 12px 16px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 20px; display: none; align-items: center; gap: 8px; }
+    .alert.show { display: flex; }
+    .alert-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .alert-error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.75rem; }
+    .footer-logo { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text); text-decoration: none; }
+    .footer-logo span { color: var(--accent); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 700px) {
+      nav { padding: 0 20px; }
+      .login-wrapper { grid-template-columns: 1fr; }
+      .login-left { display: none; }
+      .login-right { padding: 36px 28px; }
+      footer { padding: 16px 20px; flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-logo">Student<span>Portal</span></a>
+  <div>
+    <a href="register.html" class="btn btn-ghost">Register</a>
+  </div>
+</nav>
+
+<main>
+  <div class="login-wrapper">
+    <!-- Left Panel -->
+    <div class="login-left">
+      <div class="brand">Student<span>Portal</span></div>
+      <div class="left-content">
+        <h2>Sign in to your account</h2>
+        <p>Access your courses, track progress, and manage your academic life — all in one place.</p>
+      </div>
+      <div class="left-pills">
+        <div class="left-pill"><span>📚</span><span>Access all your courses instantly</span></div>
+        <div class="left-pill"><span>🔐</span><span>Your data is always secure</span></div>
+        <div class="left-pill"><span>⚡</span><span>Fast, minimal, distraction-free</span></div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="login-right">
+      <div class="auth-top">
+        <a href="home.html" class="back-link">← Back to Home</a>
+        <h2>Welcome back</h2>
+        <p>Sign in to your Student Portal account</p>
+      </div>
+
+      <div class="alert alert-error" id="login-error">⚠ Invalid email or password. Please try again.</div>
+      <div class="alert alert-success" id="login-success">✓ Login successful! Redirecting...</div>
+
+      <form id="login-form" novalidate onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+          <div class="field-error" id="email-error">Please enter a valid email address.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password"/>
+          <div class="field-error" id="password-error">Password is required.</div>
+        </div>
+
+        <div class="forgot"><a href="#">Forgot password?</a></div>
+
+        <button type="submit" class="btn btn-accent btn-full btn-lg">Sign In →</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <div class="form-footer">
+        Don't have an account? <a href="register.html">Create one</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="home.html" class="footer-logo">Student<span>Portal</span></a>
+  <span>BCA Student Project · 2024</span>
+</footer>
+
+<script>
+  function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+  function setError(inputId, errorId, hasError) {
+    const input = document.getElementById(inputId);
+    const error = document.getElementById(errorId);
+    if (hasError) {
+      input.classList.add('error'); input.classList.remove('valid');
+      error.classList.add('show');
+    } else {
+      input.classList.remove('error'); input.classList.add('valid');
+      error.classList.remove('show');
+    }
+    return !hasError;
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    let valid = true;
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    valid = setError('email',    'email-error',    !isValidEmail(email)) && valid;
+    valid = setError('password', 'password-error', password.length < 1)  && valid;
+
+    if (!valid) {
+      document.getElementById('login-error').classList.add('show');
+      return;
+    }
+
+    document.getElementById('login-error').classList.remove('show');
+    document.getElementById('login-success').classList.add('show');
+
+    setTimeout(() => {
+      window.location.href = 'home.html';
+    }, 2000);
+  }
+</script>
+</body>
+</html>
